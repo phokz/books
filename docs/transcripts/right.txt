@@ -1,0 +1,57 @@
+[00:00:00.000 --> 00:00:02.000]   Hi there.
+[00:00:30.000 --> 00:00:32.000]   Hi there.
+[00:00:32.000 --> 00:00:37.000]   How are you?
+[00:00:37.000 --> 00:00:40.000]   I'm fine, thank you very much.
+[00:00:40.000 --> 00:00:41.000]   I'm fine, thank you very much.
+[00:00:41.000 --> 00:00:45.000]   English is my favorite language.
+[00:00:45.000 --> 00:00:46.000]   Thank you.
+[00:00:46.000 --> 00:00:50.000]   I'm fine, thank you very much.
+[00:00:50.000 --> 00:00:52.000]   Thank you very much.
+[00:00:52.000 --> 00:00:54.000]   Thank you.
+[00:01:00.000 --> 00:01:07.000]   Generally we should just describe the main use cases and probably the...
+[00:01:23.000 --> 00:01:33.000]   Generally we should just describe the main kind of use cases, user stories for the project, for the freelance workshop.
+[00:01:33.000 --> 00:01:39.000]   And probably some basic data structure that we would expect to store.
+[00:01:39.000 --> 00:01:49.000]   Probably just a few sentences about the idea of user accessibility like magic link, log-in and stuff like this.
+[00:01:49.000 --> 00:02:01.000]   And also about the parts of the frameworks and third-party libraries that we are definitely willing to use.
+[00:02:01.000 --> 00:02:12.000]   So that we provide the guidance and maybe few sentences about the general code requirements.
+[00:02:12.000 --> 00:02:16.000]   So what would you like to start with?
+[00:02:17.000 --> 00:02:21.000]   Yeah, so I think we could talk about some of the tools and technologies.
+[00:02:21.000 --> 00:02:27.000]   So the project should be written in the Elixir language using the Phoenix framework.
+[00:02:27.000 --> 00:02:31.000]   We want to use live views to show real-time updates.
+[00:02:31.000 --> 00:02:35.000]   We want to store data in a Postgres database.
+[00:02:35.000 --> 00:02:42.000]   We are probably going to use Oban for background jobs.
+[00:02:42.000 --> 00:02:49.000]   Would you like to name some of the like linters and style tools and maybe security tools?
+[00:02:49.000 --> 00:02:56.000]   Yeah, I think most of them should be included in XCheck library. I think something like that.
+[00:02:56.000 --> 00:02:57.000]   Yeah, yeah.
+[00:02:57.000 --> 00:03:10.000]   Okay, so we would probably want the tool to propose like some baseline settings for those automated checks.
+[00:03:11.000 --> 00:03:27.000]   And also we wanted to use a special HEX package for the integration with PostgreSQL binary transaction log.
+[00:03:27.000 --> 00:03:35.000]   Yes, it's a Phoenix thing. It uses electric SQL to parse the write ahead log.
+[00:03:35.000 --> 00:03:39.000]   So we want to use that to get real-time updates.
+[00:03:40.000 --> 00:03:52.000]   Okay, and then there was an idea to use specific testing methodology?
+[00:03:52.000 --> 00:04:00.000]   Yes, so there should be some regular tests especially for the live views using what's already present in Phoenix.
+[00:04:00.000 --> 00:04:06.000]   But we also want to use the project package to write some property-based tests for the actual logic.
+[00:04:07.000 --> 00:04:14.000]   Okay, so I think regarding the tooling we are mostly set. Do you think anything else is missing?
+[00:04:14.000 --> 00:04:16.000]   I think that's probably all.
+[00:04:16.000 --> 00:04:27.000]   Okay, so maybe we should like give the general idea of the app and discuss quickly some of the workflows.
+[00:04:27.000 --> 00:04:45.000]   So the general idea of the app is a library application that will help us to keep track of what books are available and what books are borrowed at the current moment.
+[00:04:45.000 --> 00:05:01.000]   So generally one of the objects should be like book model with books table. For the book we would probably want to have at least like some identification.
+[00:05:01.000 --> 00:05:17.000]   For the new books it would be the ISBN number. For older books it would be signature and the signature is usually like three to four numbers connected by dash.
+[00:05:17.000 --> 00:05:46.000]   The ISBN is usually in EN 13 format with 978, 979 as a like prefix. We have prepared a simple script that will try to contact some of the common book APIs like the Czech National Library API and also the Google Books and few others.
+[00:05:46.000 --> 00:06:04.000]   So for the books that have ISBN we can like automatically download the meta data and we want to keep at least some of the data like parsed in specific fields in the database for quick search.
+[00:06:04.000 --> 00:06:24.000]   I think most importantly it's the book title then a list of book authors. If there are many it could be just like a serialized list or maybe we can then make a normalized structure but it's not necessary for the first iteration.
+[00:06:24.000 --> 00:06:36.000]   And then we would probably want to keep the date of publication or at least a year of publication. That's probably enough for the moment and the publisher's name.
+[00:06:36.000 --> 00:06:42.000]   And for me I think that's it. That's mostly what I want to keep about the books.
+[00:06:42.000 --> 00:07:09.000]   Yes, so another major feature should be borrowing books. Users should be able to register, they should be able to log into the application using a magic link that is sent to their email and then they can look at the list of available books and they can borrow a book assuming that it isn't currently borrowed by someone else.
+[00:07:09.000 --> 00:07:19.000]   And then there should be also a list of the books currently borrowed by the user and they should be able to click a button to return the book.
+[00:07:19.000 --> 00:07:46.000]   Yeah, that's mostly it. Maybe a possible bonus feature would be to send a reminder when someone has a book borrowed for a prolonged period of time like three months or more. But that's it because I think we are going to use this mostly for invited people.
+[00:07:46.000 --> 00:07:54.000]   So we do not really care about possible vandalism.
+[00:07:54.000 --> 00:08:15.000]   And maybe a few ideas about user-facing stuff. I think generally we would like to have all the views mobile-friendly.
+[00:08:15.000 --> 00:08:38.000]   We are fine with going with the Tailwind CSS which is the default in Live View. Maybe we might need something a little bit specific for the search function because I don't think the Live View has a really nice default for searching.
+[00:08:38.000 --> 00:08:53.000]   Yeah, it's probably going to be good enough. Maybe a text field is going to render a table of results. Something like that.
+[00:08:53.000 --> 00:09:10.000]   It should definitely be possible to show a list of all of the books that are in the system. And then it should be possible to filter only the books that are available right now and there should be another list for the books that are currently borrowed by the given user.
+[00:09:10.000 --> 00:09:27.000]   And I have one more idea for a small bonus feature. The idea was that I would like to print a QR code for each of the shelves I have the books in.
+[00:09:27.000 --> 00:09:54.000]   And it would allow me to make a very quick inventory summary of what I have and where. Because if I scan the QR code of the shelf, followed by all the ISBN codes of the books that are in the shelf, I will get very nice information about what is present and where it is present.
+[00:09:54.000 --> 00:10:05.000]   So that would be the inventory function that should store the shelf ID for the books that are currently in.
+[00:10:05.000 --> 00:10:25.000]   And it could be used also for the returning of the books when someone returns a book, it would be placed on a free space on a shelf and the shelf code can be scanned so that it is stored that this book is present at that place.
+[00:10:25.000 --> 00:10:29.000]   Any other ideas?
+[00:10:29.000 --> 00:10:35.000]   Yeah, I think that's probably good enough.

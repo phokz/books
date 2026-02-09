@@ -1,0 +1,41 @@
+# Elixir / Phoenix
+/_build/
+/deps/
+/*.ez
+erl_crash.dump
+*.beam
+/config/*.secret.exs
+.fetch
+
+# Phoenix
+/priv/static/
+/priv/cert/
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# Environment variables
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+/tmp/
+*.tmp
+
+# Node (for assets)
+/assets/node_modules/
+npm-debug.log
+yarn-error.log

@@ -1,0 +1,48 @@
+[00:00:00.000 --> 00:00:02.580]   Hi there. [SPEAKER_TURN]
+[00:00:02.580 --> 00:00:07.620]   Yo, I had to walk through my original motor-casseter subject from auto-stereo. [SPEAKER_TURN]
+[00:00:07.620 --> 00:00:09.500]   Fui. [SPEAKER_TURN]
+[00:00:09.500 --> 00:00:10.920]   Cat's way. [SPEAKER_TURN]
+[00:00:10.920 --> 00:00:25.420]   Mm-hmm. [SPEAKER_TURN]
+[00:00:25.420 --> 00:00:27.980]   Hi there. [SPEAKER_TURN]
+[00:00:29.820 --> 00:00:30.320]   Hi there. [SPEAKER_TURN]
+[00:00:30.320 --> 00:00:32.820]   Hello. [SPEAKER_TURN]
+[00:00:32.820 --> 00:00:35.400]   Oh, geez. [SPEAKER_TURN]
+[00:00:35.400 --> 00:00:52.080]   So I think we should go through this. So I think we should go through the angle that we have now. Uh let's see how it goes. Uh yeah. So uh I think we should go through the path that we've uh what's the name? [SPEAKER_TURN]
+[00:00:52.080 --> 00:00:53.400]   I don't know. [SPEAKER_TURN]
+[00:00:53.400 --> 00:00:57.080]   Uh. S so uh [SPEAKER_TURN]
+[00:00:57.080 --> 00:00:57.660]   Okay. [SPEAKER_TURN]
+[00:00:59.560 --> 00:01:06.840]   I think generally we should just describe uh the main use cases and uh probably the
+[00:01:11.240 --> 00:01:41.240]   No? I think tha tha tha uh ma uh tari mash mash todla, monad it's clean and mash. Uh-huh. Okay, so it's um yam to do steam on, which is cushion and mash tod down. Okay. Generally we should just describe the the main uh kinda use cases the, user stories for the for the uh projects for the Friday's workshop. And probably some like basic data structure uh would be uh would be expect to store uh mm probably just
+[00:01:41.240 --> 00:02:11.240]   few sentences about the idea of uh like user accessibility like magic link, log-in and stuff like this. And also about the like uh the parts of the frameworks and uh third-party libraries that we are definitely w uh willing to use so that uh we pr provide the guidance and maybe few few sentences about the like general general uh uh uh code
+[00:02:11.240 --> 00:02:15.440]   requirements. So what do we di like what would you like to start with? [SPEAKER_TURN]
+[00:02:15.440 --> 00:02:34.360]   Yeah, so I think we could uh talk about some of the tools and the technologies. So the project should be written in the Elixir language uh using the Phoenix framework. We want to use uh live views uh to show real-time updates. We uh want to start data in a Postgres database.
+[00:02:36.580 --> 00:02:41.800]   And we are probably going to uh use uh open for uh background jobs. [SPEAKER_TURN]
+[00:02:41.800 --> 00:02:49.080]   Yeah. Would you like to name some of the like linters and style tools uh and maybe security tools? [SPEAKER_TURN]
+[00:02:49.080 --> 00:02:56.360]   Yeah, I think most of them should be included in X_C_C_ library. I think it's something like that. [SPEAKER_TURN]
+[00:02:56.380 --> 00:03:26.380]   Yeah, yeah, yeah. Uh okay, uh so uh we would probably uh want uh the tool to propose like some baseline settings for those uh for those che automated checks And. um that uh m also we wanted to use uh a special uh uh hex package for the um integration with uh PostgreSQL um um binary
+[00:03:26.380 --> 00:03:38.860]   Yes, it's uh Phoenix thing. It uh uses electric S_Q_L_ to parse the write uh uh write uh head log. Uh so we want to use that uh to get real-time updates. [SPEAKER_TURN]
+[00:03:38.860 --> 00:03:51.840]   Okay. And uh then there was uh uh idea to uh use like uh specific uh specific testing uh metalli methodology. [SPEAKER_TURN]
+[00:03:51.960 --> 00:04:06.400]   Yes, uh so there should be uh some regular uh tests especially for the live views, using what's already present in Phoenix. Uh but we also want to use the project package uh to write some property-based tests for uh the actual logic. [SPEAKER_TURN]
+[00:04:06.400 --> 00:04:13.820]   Okay. So I think uh regarding the tooling we are mostly said, do you think uh anything else is missing? [SPEAKER_TURN]
+[00:04:13.820 --> 00:04:15.760]   Uh I think that's probably all. [SPEAKER_TURN]
+[00:04:16.440 --> 00:04:44.580]   Okay, so uh maybe we should like uh give the general idea of the app and uh um discuss quickly uh some of the workflows. So uh general idea of the app is uh library uh application that will uh help us to keep track of what books are available and uh what uh books are borrowed at the uh current uh current moment.
+[00:04:45.700 --> 00:05:15.700]   So uh generally one of the uh objects should be li like book model with book stable. Uh for the book we would probably uh want to have uh at least like uh uh some identification for the new books. It would be the I_S_B_N_ number. Uh for older books uh it would be uh s signature Uh. and the signature is uh usually like three to four numbers
+[00:05:15.700 --> 00:05:45.700]   uh connected by DASH. Uh the I_S_B_N_ is usually uh i in E_N_ thirteen format with uh nine seven eight nine seven nine uh as a like prefix And. uh for the uh w w we we have prepared a simple script that will try to contact uh some of the common book uh A_P_I_s uh like the Czech National Library A_P_I_ and uh uh also the Google
+[00:05:45.700 --> 00:06:15.700]   and few others. So for the books that have I_S_B_N_ we can like automatically download the uh meta data and uh we want to keep at least uh some of the data uh like uh parsed in s s specific fields in the database for uh quick search. I think most importantly it's the book title, uh then uh list of book authors, if there are m uh many it could be uh m just like uh
+[00:06:15.700 --> 00:06:42.220]   list or maybe we can uh then uh make a normalised structure, but it's not as uh necessary for the first iteration. Uh and then we would probably want to uh keep the uh date of publication uh or or at least a year of publication. That's probably enough for the moment. And the publisher's name. And uh for me I think that's it. That's uh mostly what I want to keep about the books. [SPEAKER_TURN]
+[00:06:42.940 --> 00:07:12.940]   Yes. So uh then another major feature should be borrowing books. Users should be able to register. Uh they should be able to log into the applications using a magic link that uh is sent to your email. And uh then they can uh list uh look at the list of available books. And they can uh borrow a book in assuming that it isn't currently uh borrowed so by someone else. And uh then there should be also uh a list of the books
+[00:07:12.940 --> 00:07:18.180]   currently borrowed by the user, and they should be able to click a button to return the book. [SPEAKER_TURN]
+[00:07:19.480 --> 00:07:45.300]   Yeah, uh that's mostly it. Um uh maybe like possible uh bonus feature would be to uh send a reminder uh when uh someone has uh a book borrowed for a prolonged period of time, like three months or b or more Uh. but that's it, because uh I think uh we are going going to use this like mostly for uh invited people.
+[00:07:46.740 --> 00:08:16.740]   So we do not really care about like possible uh vandalism. Uh and uh well maybe few uh ideas about the like uh u user-facing uh stuff. I think uh generally we would like to have uh uh all the views like mobile-friendly. Uh we are fine with uh
+[00:08:16.740 --> 00:08:35.940]   going with the tailwinds, yes, as which is the default in in the live view. Uh maybe we uh we might need uh something little bit uh specific for the search uh function, because I don't think th i the live view has uh really like nice default for for searching. [SPEAKER_TURN]
+[00:08:37.660 --> 00:08:46.580]   G_I_O_ uh it's probably going to be good enough, just uh maybe a text field uh and uh it's going to render a table for results something like that. [SPEAKER_TURN]
+[00:08:46.580 --> 00:08:48.180]   Uh okay.
+[00:08:48.180 --> 00:08:53.200]   Mm-hmm. Uh yeah. [SPEAKER_TURN]
+[00:08:53.200 --> 00:08:58.740]   It should definitely uh be possible to uh show a list of all of the books that are in the system.
+[00:09:00.220 --> 00:09:10.060]   And uh then it should be uh possible to filter only the books that are available right now, and there should be another list for the books that are currently borrowed by the user. [SPEAKER_TURN]
+[00:09:10.540 --> 00:09:40.540]   Yeah, and I have uh one more like idea for uh small bonus feature and uh the idea was uh that I would like to uh print uh bar code of q of Q_R_ code for each of the shelves. I have the books in and uh it would allow me to make a uh very quick like inventory summary uh w what I have and where because uh if I scan the uh Q_R_ code of the shelf
+[00:09:40.540 --> 00:10:10.540]   by all the I_S_B_N_ uh codes of the books that are in the shelf, uh I will get uh like very nice uh information about what is uh present and where it is present. So uh uh that would be the inventory function that uh should like store the shelf I_D_ for the for the books that are currently in uh and it could be used also for the returning of the books when some
+[00:10:10.540 --> 00:10:22.900]   one returns a book, it would be placed on a free uh free space on a shelf, and the shelf uh uh code can be scanned so that the uh it is stored that this book is present at that place.
+[00:10:22.900 --> 00:10:26.580]   Any other ideas? [SPEAKER_TURN]
+[00:10:26.580 --> 00:10:31.180]   Yeah, I think that's probably good you have. [SPEAKER_TURN]
+[00:10:31.180 --> 00:10:32.800]   Yeah. Thank you.
