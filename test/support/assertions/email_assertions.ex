@@ -19,7 +19,7 @@ defmodule LibraryApp.Support.Assertions.EmailAssertions do
       assert_email_sent(to: "user@example.com", subject: ~r/Magic link/)
       assert_email_sent(to: "user@example.com", subject: "Your Magic Link")
   """
-  def assert_email_sent(criteria) do
+  def assert_email_sent(_criteria) do
     # For Swoosh:
     # import Swoosh.TestAssertions
     # assert_email_sent(fn email ->
@@ -43,7 +43,7 @@ defmodule LibraryApp.Support.Assertions.EmailAssertions do
   @doc """
   Refute that any email was sent matching the given criteria.
   """
-  def refute_email_sent(criteria) do
+  def refute_email_sent(_criteria) do
     # Similar to assert_email_sent but negated
     flunk("Email assertions not yet implemented - configure based on your email library")
   end
@@ -69,23 +69,23 @@ defmodule LibraryApp.Support.Assertions.EmailAssertions do
     :ok
   end
 
-  # Private helper to check if email matches criteria
-  defp matches_criteria?(email, criteria) do
-    Enum.all?(criteria, fn {key, value} ->
-      case key do
-        :to ->
-          email_to = email.to |> List.wrap() |> Enum.map(&to_string/1)
-          to_string(value) in email_to
-
-        :subject when is_binary(value) ->
-          email.subject == value
-
-        :subject when is_struct(value, Regex) ->
-          Regex.match?(value, email.subject)
-
-        _ ->
-          true
-      end
-    end)
-  end
+  # Private helper to check if email matches criteria (currently unused)
+  # defp matches_criteria?(email, criteria) do
+  #   Enum.all?(criteria, fn {key, value} ->
+  #     case key do
+  #       :to ->
+  #         email_to = email.to |> List.wrap() |> Enum.map(&to_string/1)
+  #         to_string(value) in email_to
+  #
+  #       :subject when is_binary(value) ->
+  #         email.subject == value
+  #
+  #       :subject when is_struct(value, Regex) ->
+  #         Regex.match?(value, email.subject)
+  #
+  #       _ ->
+  #         true
+  #     end
+  #   end)
+  # end
 end

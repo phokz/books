@@ -16,7 +16,6 @@ defmodule LibraryApp.Support.Steps.AuthSteps do
       end
   """
 
-  import Cabbage.Helpers
   alias LibraryApp.Support.Pages.LoginPage
 
   @doc """

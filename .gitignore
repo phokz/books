@@ -35,3 +35,4 @@ library_app-*.tar
 npm-debug.log
 /assets/node_modules/
 
+.github-token

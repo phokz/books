@@ -13,7 +13,7 @@ defmodule LibraryApp.FeatureCase do
   using do
     quote do
       use Cabbage.Feature
-      use Wallaby.Feature
+      # use Wallaby.Feature  # Commented until ChromeDriver is installed
 
       import Ecto
       import Ecto.Changeset

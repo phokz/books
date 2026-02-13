@@ -5,7 +5,7 @@ defmodule LibraryApp.Support.Pages.LoginPage do
 
   use Wallaby.DSL
 
-  import Wallaby.Query
+  import Wallaby.Query, only: [text_field: 1, button: 1, css: 1, css: 2]
 
   # ========================================
   # Navigation
@@ -66,7 +66,7 @@ defmodule LibraryApp.Support.Pages.LoginPage do
   def on_page?(session) do
     # Check we're on the login page
     has?(session, css("[data-test='login-page']")) ||
-      has?(session, text("Log In")) ||
+      has?(session, css("", text: "Log In")) ||
       current_path(session) =~ ~r/\/(login|auth)/
   end
 

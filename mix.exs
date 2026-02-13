@@ -72,7 +72,7 @@ defmodule LibraryApp.MixProject do
 
       # BDD testing
       {:cabbage, "~> 0.4.0", only: :test},
-      {:wallaby, "~> 0.30.0", only: :test},
+      {:wallaby, "~> 0.30.0", only: :test, runtime: false},
       {:floki, ">= 0.30.0", only: :test}
     ]
   end

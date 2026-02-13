@@ -4,7 +4,9 @@
       "Bash(mkdir:*)",
       "Bash(mix deps.get:*)",
       "Bash(mix compile:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(mix test:*)"
     ],
     "deny": [],
     "ask": []

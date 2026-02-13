@@ -5,7 +5,7 @@ defmodule LibraryApp.Support.Pages.DashboardPage do
 
   use Wallaby.DSL
 
-  import Wallaby.Query
+  import Wallaby.Query, only: [button: 1, link: 1, css: 1, css: 2]
 
   # ========================================
   # Navigation
@@ -38,12 +38,12 @@ defmodule LibraryApp.Support.Pages.DashboardPage do
   def on_page?(session) do
     has?(session, css("[data-test='dashboard']")) ||
       current_path(session) == "/dashboard" ||
-      has?(session, text("Dashboard"))
+      has?(session, css("", text: "Dashboard"))
   end
 
   def has_user_email?(session, email) do
     has?(session, css("[data-test='user-email']", text: email)) ||
-      has?(session, text(email))
+      has?(session, css("", text: email))
   end
 
   def has_user_name?(session, name) do
