@@ -1,12 +1,13 @@
 defmodule LibraryAppWeb.BookLive.Index do
   use LibraryAppWeb, :live_view
+  import Phoenix.Sync.LiveView
 
   alias LibraryApp.Books
   alias LibraryApp.Books.Book
 
   @impl true
   def mount(_params, _session, socket) do
-    {:ok, stream(socket, :books, Books.list_books())}
+    {:ok, sync_stream(socket, :books, Book)}
   end
 
   @impl true
@@ -40,6 +41,10 @@ defmodule LibraryAppWeb.BookLive.Index do
     {:noreply, stream_delete(socket, :books, book)}
   end
 
+  @impl true
+  def handle_info({:sync, event}, socket) do
+    {:noreply, sync_stream_update(socket, event)}
+  end
 
   @impl true
   def render(assigns) do
