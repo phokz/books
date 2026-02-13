@@ -31,8 +31,14 @@
     </script>
   </head>
   <body>
-    <ul class="menu menu-horizontal w-full relative z-10 flex items-center gap-4 px-4 sm:px-6 lg:px-8 justify-end">
+    <ul class="menu menu-horizontal w-full relative z-10 flex items-center gap-4 px-4 sm:px-6 lg:px-8">
       <%= if @current_scope do %>
+        <li class="flex-1">
+          <.link href={~p"/"} class="font-semibold text-lg">Library App</.link>
+        </li>
+        <li>
+          <.link href={~p"/books"}>Books</.link>
+        </li>
         <li>
           {@current_scope.user.email}
         </li>
@@ -43,6 +49,9 @@
           <.link href={~p"/library_app_web/users/log-out"} method="delete">Log out</.link>
         </li>
       <% else %>
+        <li class="flex-1">
+          <.link href={~p"/"} class="font-semibold text-lg">Library App</.link>
+        </li>
         <li>
           <.link href={~p"/library_app_web/users/register"}>Register</.link>
         </li>
