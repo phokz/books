@@ -2,6 +2,7 @@ defmodule LibraryAppWeb.BookLive.Form do
   use LibraryAppWeb, :live_view
 
   alias LibraryApp.Books
+  alias LibraryApp.Books.ISBNClient
 
   @impl true
   def mount(params, _session, socket) do
@@ -33,12 +34,62 @@ defmodule LibraryAppWeb.BookLive.Form do
 
   @impl true
   def handle_event("validate", %{"book" => book_params}, socket) do
+    # Check if ISBN changed and should fetch metadata
+    socket =
+      if should_fetch_metadata?(socket, book_params) do
+        send(self(), {:fetch_isbn_metadata, book_params["isbn"]})
+        assign(socket, :fetching_metadata, true)
+      else
+        socket
+      end
+
     changeset =
       socket.assigns.book
       |> Books.change_book(normalize_authors(book_params))
       |> Map.put(:action, :validate)
 
     {:noreply, assign(socket, form: to_form(changeset))}
+  end
+
+  @impl true
+  def handle_info({:fetch_isbn_metadata, isbn}, socket) do
+    case ISBNClient.fetch_metadata(isbn) do
+      {:ok, metadata} ->
+        # Merge fetched metadata with current form data
+        current_form = socket.assigns.form
+
+        updated_params = %{
+          "isbn" => isbn,
+          "title" => metadata.title || current_form[:title].value,
+          "authors" => metadata.authors || current_form[:authors].value,
+          "publisher" => metadata.publisher || current_form[:publisher].value,
+          "publication_year" => metadata.publication_year || current_form[:publication_year].value
+        }
+
+        changeset =
+          socket.assigns.book
+          |> Books.change_book(updated_params)
+
+        {:noreply,
+         socket
+         |> assign(:fetching_metadata, false)
+         |> assign(:form, to_form(changeset))
+         |> put_flash(:info, "Book metadata fetched successfully")}
+
+      {:error, _reason} ->
+        {:noreply,
+         socket
+         |> assign(:fetching_metadata, false)
+         |> put_flash(:info, "Could not fetch metadata. Please enter details manually.")}
+    end
+  end
+
+  defp should_fetch_metadata?(socket, book_params) do
+    isbn = book_params["isbn"]
+    previous_isbn = socket.assigns.form[:isbn].value
+
+    # Fetch if ISBN is present, has changed, and looks valid
+    isbn != nil && isbn != "" && isbn != previous_isbn && String.length(isbn) >= 10
   end
 
   def handle_event("save", %{"book" => book_params}, socket) do
