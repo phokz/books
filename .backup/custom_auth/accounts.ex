@@ -1,0 +1,149 @@
+defmodule LibraryApp.Accounts do
+  @moduledoc """
+  The Accounts context for user management and authentication.
+  """
+
+  import Ecto.Query, warn: false
+  alias LibraryApp.Repo
+
+  alias LibraryApp.Accounts.{User, UserToken}
+
+  ## User management
+
+  @doc """
+  Returns the list of users.
+  """
+  def list_users do
+    Repo.all(User)
+  end
+
+  @doc """
+  Gets a single user.
+
+  Raises `Ecto.NoResultsError` if the User does not exist.
+  """
+  def get_user!(id), do: Repo.get!(User, id)
+
+  @doc """
+  Gets a user by email.
+  """
+  def get_user_by_email(email) when is_binary(email) do
+    Repo.get_by(User, email: email)
+  end
+
+  @doc """
+  Creates a user.
+
+  ## Examples
+
+      iex> create_user(%{email: "user@example.com"})
+      {:ok, %User{}}
+
+      iex> create_user(%{email: "invalid"})
+      {:error, %Ecto.Changeset{}}
+  """
+  def create_user(attrs \\ %{}) do
+    %User{}
+    |> User.registration_changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Updates a user.
+  """
+  def update_user(%User{} = user, attrs) do
+    user
+    |> User.update_changeset(attrs)
+    |> Repo.update()
+  end
+
+  @doc """
+  Deletes a user.
+  """
+  def delete_user(%User{} = user) do
+    Repo.delete(user)
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking user changes.
+  """
+  def change_user(%User{} = user, attrs \\ %{}) do
+    User.registration_changeset(user, attrs)
+  end
+
+  @doc """
+  Confirms a user's email.
+  """
+  def confirm_user_email(%User{} = user) do
+    update_user(user, %{email_confirmed_at: NaiveDateTime.utc_now() |> NaiveDateTime.truncate(:second)})
+  end
+
+  ## Magic link authentication
+
+  @doc """
+  Generates a magic link token for the user.
+
+  The token is valid for 2 hours and can only be used once.
+  """
+  def generate_magic_link_token(user, opts \\ []) do
+    expires_in = Keyword.get(opts, :expires_in, 7200)
+
+    # For testing, allow negative expires_in to create expired tokens
+    if expires_in < 0 do
+      # Create an expired token by setting inserted_at in the past
+      {encoded_token, token_struct} = UserToken.build_email_token(user, "magic_link")
+
+      # Insert with past timestamp
+      past_time =
+        NaiveDateTime.utc_now()
+        |> NaiveDateTime.add(expires_in, :second)
+        |> NaiveDateTime.truncate(:second)
+
+      token_struct
+      |> Map.put(:inserted_at, past_time)
+      |> Repo.insert!()
+
+      encoded_token
+    else
+      {encoded_token, token} = UserToken.build_email_token(user, "magic_link")
+      Repo.insert!(token)
+      encoded_token
+    end
+  end
+
+  @doc """
+  Verifies a magic link token and returns the associated user.
+
+  Returns `{:ok, user}` if the token is valid, `{:error, :invalid_token}` otherwise.
+  The token is deleted after verification (single use).
+  """
+  def verify_magic_link_token(token) do
+    with {:ok, query} <- UserToken.verify_email_token_query(token, "magic_link"),
+         %User{} = user <- Repo.one(query) do
+      # Delete the token after use (single use)
+      delete_magic_link_tokens(user)
+      {:ok, user}
+    else
+      _ -> {:error, :invalid_token}
+    end
+  end
+
+  @doc """
+  Deletes all magic link tokens for the given user.
+  """
+  def delete_magic_link_tokens(%User{} = user) do
+    Repo.delete_all(UserToken.user_and_contexts_query(user, ["magic_link"]))
+    :ok
+  end
+
+  @doc """
+  Delivers the magic link email to the user.
+  """
+  def deliver_magic_link_email(%User{} = user, url) do
+    # TODO: Implement email sending with Swoosh
+    # For now, we'll just log it
+    require Logger
+    Logger.info("Magic link for #{user.email}: #{url}")
+    {:ok, %{to: user.email, body: "Click here to log in: #{url}"}}
+  end
+end
