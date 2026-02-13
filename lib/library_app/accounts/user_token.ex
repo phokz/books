@@ -16,6 +16,7 @@ defmodule LibraryApp.Accounts.UserToken do
     field :token, :binary
     field :context, :string
     field :sent_to, :string
+    field :authenticated_at, :utc_datetime
     belongs_to :user, LibraryApp.Accounts.User
 
     timestamps(updated_at: false, type: :utc_datetime)
@@ -89,17 +90,21 @@ defmodule LibraryApp.Accounts.UserToken do
   """
   def build_session_token(user) do
     token = :crypto.strong_rand_bytes(@rand_size)
-    {token, %UserToken{token: token, context: "session", user_id: user.id}}
+    authenticated_at = user.authenticated_at || DateTime.utc_now(:second)
+    {token, %UserToken{token: token, context: "session", user_id: user.id, authenticated_at: authenticated_at}}
   end
 
   @doc """
   Verifies a session token and returns its underlying lookup query.
+
+  Returns {user_with_authenticated_at, token_inserted_at}.
+  The user struct includes the authenticated_at timestamp from the token.
   """
   def verify_session_token_query(token) do
     query =
       from token in by_token_and_context_query(token, "session"),
         join: user in assoc(token, :user),
-        select: {user, token.inserted_at}
+        select: {%{user | authenticated_at: token.authenticated_at}, token.inserted_at}
 
     {:ok, query}
   end
