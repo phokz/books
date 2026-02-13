@@ -16,7 +16,11 @@ This is a **Library Management Application** for tracking book availability and 
 - **Styling:** Tailwind CSS (Phoenix LiveView default)
 
 ### Real-time Updates
-- Uses a special hex package for PostgreSQL WAL (write-ahead log) integration
+- **TODO:** Implement phoenix_sync (https://hexdocs.pm/phoenix_sync/readme.html)
+  - Use manual embedded mode for PostgreSQL logical replication
+  - Synchronizes data between PostgreSQL and Phoenix LiveView in real-time
+  - Leverages PostgreSQL WAL (write-ahead log) for change detection
+  - See GitHub issue #1 for implementation details
 - Electric SQL to parse the binary transaction log
 - Provides real-time synchronization across clients
 
