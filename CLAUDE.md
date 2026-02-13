@@ -100,6 +100,14 @@ Required fields:
 
 ## Development Guidelines
 
+### Authentication
+- **Use `mix phx.gen.auth` for authentication scaffolding**
+  - Generates User schema, Accounts context, sessions, and authentication flows
+  - Provides industry-standard security practices
+  - Includes email confirmation and password reset (adapt for magic link)
+  - Command: `mix phx.gen.auth Accounts User users`
+  - Customize generated code to use magic links instead of passwords
+
 ### Phoenix LiveView Patterns
 - Use LiveView for all interactive pages requiring real-time updates
 - Leverage PubSub for cross-user synchronization (e.g., book availability changes)
