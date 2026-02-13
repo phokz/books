@@ -18,9 +18,18 @@ This application helps track book availability, manage borrowing, and maintain i
 
 - Elixir + Phoenix Framework
 - Phoenix LiveView (real-time UI)
-- PostgreSQL (with WAL integration)
+- PostgreSQL (with logical replication)
+- phoenix_sync + Electric (real-time data synchronization)
 - Oban (background jobs)
 - Tailwind CSS
+
+## PostgreSQL Configuration
+
+For real-time synchronization to work, PostgreSQL must be configured for logical replication.
+
+**Note:** PostgreSQL 17+ has `wal_level = logical` by default, so no configuration change is needed.
+
+For PostgreSQL 16 and earlier, the sysadmin should ensure `wal_level = logical` in `postgresql.conf` (requires restart).
 
 ## Documentation
 

@@ -71,6 +71,10 @@ defmodule LibraryApp.MixProject do
       # Background jobs
       {:oban, "~> 2.17"},
 
+      # Real-time sync
+      {:electric, "~> 1.0"},
+      {:phoenix_sync, "~> 0.6"},
+
       # BDD testing
       {:cabbage, "~> 0.4.0", only: :test},
       {:wallaby, "~> 0.30.0", only: :test, runtime: false},

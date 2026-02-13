@@ -15,7 +15,7 @@ defmodule LibraryApp.Application do
       # Start a worker by calling: LibraryApp.Worker.start_link(arg)
       # {LibraryApp.Worker, arg},
       # Start to serve requests, typically the last entry
-      LibraryAppWeb.Endpoint
+      {LibraryAppWeb.Endpoint, phoenix_sync: Phoenix.Sync.plug_opts()}
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html
