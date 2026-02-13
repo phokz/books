@@ -106,14 +106,23 @@ defmodule LibraryApp.Accounts.UserToken do
 
   @doc """
   Verifies a magic link token and returns its underlying lookup query.
+  Returns both the user and token for deletion purposes.
   """
   def verify_magic_link_token_query(token) do
+    verify_email_token_with_user_query(token, "login")
+  end
+
+  @doc """
+  Verifies an email token and returns query that selects both user and token.
+  This is useful when you need to delete the token after verification.
+  """
+  def verify_email_token_with_user_query(token, context) do
     case Base.url_decode64(token, padding: false) do
       {:ok, decoded_token} ->
         hashed_token = :crypto.hash(@hash_algorithm, decoded_token)
 
         query =
-          from token in token_and_context_query(hashed_token, "magic_link"),
+          from token in token_and_context_query(hashed_token, context),
             join: user in assoc(token, :user),
             where: token.inserted_at > ago(@magic_link_validity_in_seconds, "second"),
             select: {user, token}

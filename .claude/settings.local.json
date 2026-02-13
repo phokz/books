@@ -9,7 +9,9 @@
       "Bash(mix test:*)",
       "Bash(mix ecto.gen.migration:*)",
       "Bash(mix ecto.migrate:*)",
-      "Bash(mix ecto.rollback:*)"
+      "Bash(mix ecto.rollback:*)",
+      "Bash(lsof:*)",
+      "Bash(xargs kill:*)"
     ],
     "deny": [],
     "ask": []

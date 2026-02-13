@@ -321,8 +321,8 @@ defmodule LibraryApp.Accounts do
   Gets the user with the given magic link token.
   """
   def get_user_by_magic_link_token(token) do
-    with {:ok, query} <- UserToken.verify_magic_link_token_query(token),
-         {user, _token} <- Repo.one(query) do
+    with {:ok, query} <- UserToken.verify_email_token_query(token, "login"),
+         user <- Repo.one(query) do
       user
     else
       _ -> nil
@@ -348,30 +348,30 @@ defmodule LibraryApp.Accounts do
      `mix help phx.gen.auth`.
   """
   def login_user_by_magic_link(token) do
-    {:ok, query} = UserToken.verify_magic_link_token_query(token)
+    with {:ok, query} <- UserToken.verify_magic_link_token_query(token),
+         {user, user_token} <- Repo.one(query) do
+      case user do
+        # Prevent session fixation attacks by disallowing magic links for unconfirmed users with password
+        %User{confirmed_at: nil, hashed_password: hash} when not is_nil(hash) ->
+          raise """
+          magic link log in is not allowed for unconfirmed users with a password set!
 
-    case Repo.one(query) do
-      # Prevent session fixation attacks by disallowing magic links for unconfirmed users with password
-      {%User{confirmed_at: nil, hashed_password: hash}, _token} when not is_nil(hash) ->
-        raise """
-        magic link log in is not allowed for unconfirmed users with a password set!
+          This cannot happen with the default implementation, which indicates that you
+          might have adapted the code to a different use case. Please make sure to read the
+          "Mixing magic link and password registration" section of `mix help phx.gen.auth`.
+          """
 
-        This cannot happen with the default implementation, which indicates that you
-        might have adapted the code to a different use case. Please make sure to read the
-        "Mixing magic link and password registration" section of `mix help phx.gen.auth`.
-        """
+        %User{confirmed_at: nil} = user ->
+          user
+          |> User.confirm_changeset()
+          |> update_user_and_delete_all_tokens()
 
-      {%User{confirmed_at: nil} = user, _token} ->
-        user
-        |> User.confirm_changeset()
-        |> update_user_and_delete_all_tokens()
-
-      {user, token} ->
-        Repo.delete!(token)
-        {:ok, {user, []}}
-
-      nil ->
-        {:error, :not_found}
+        user ->
+          Repo.delete!(user_token)
+          {:ok, {user, []}}
+      end
+    else
+      _ -> {:error, :not_found}
     end
   end
 
