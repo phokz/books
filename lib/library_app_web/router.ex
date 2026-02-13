@@ -23,6 +23,19 @@ defmodule LibraryAppWeb.Router do
     get "/", PageController, :home
   end
 
+  ## Book management routes
+  scope "/", LibraryAppWeb do
+    pipe_through [:browser, :require_authenticated_user]
+
+    live_session :authenticated_books,
+      on_mount: [{LibraryAppWeb.LibraryAppWeb.UserAuth, :require_authenticated}] do
+      live "/books", BookLive.Index, :index
+      live "/books/new", BookLive.Form, :new
+      live "/books/:id", BookLive.Show, :show
+      live "/books/:id/edit", BookLive.Form, :edit
+    end
+  end
+
   # Other scopes may use custom stacks.
   # scope "/api", LibraryAppWeb do
   #   pipe_through :api
