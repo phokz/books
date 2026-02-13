@@ -6,7 +6,10 @@
       "Bash(mix compile:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
-      "Bash(mix test:*)"
+      "Bash(mix test:*)",
+      "Bash(mix ecto.gen.migration:*)",
+      "Bash(mix ecto.migrate:*)",
+      "Bash(mix ecto.rollback:*)"
     ],
     "deny": [],
     "ask": []
