@@ -6,10 +6,10 @@ import Config
 # to provide built-in test partitioning in CI environment.
 # Run `mix help test` for more information.
 config :library_app, LibraryApp.Repo,
-  username: "postgres",
-  password: "postgres",
+  username: "library",
+  password: "Dlwhd9UfawJuQIrVuPEr",
   hostname: "localhost",
-  database: "library_app_test#{System.get_env("MIX_TEST_PARTITION")}",
+  database: "library_test#{System.get_env("MIX_TEST_PARTITION")}",
   pool: Ecto.Adapters.SQL.Sandbox,
   pool_size: System.schedulers_online() * 2
 

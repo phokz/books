@@ -2,10 +2,10 @@ import Config
 
 # Configure your database
 config :library_app, LibraryApp.Repo,
-  username: "postgres",
-  password: "postgres",
+  username: "library",
+  password: "Dlwhd9UfawJuQIrVuPEr",
   hostname: "localhost",
-  database: "library_app_dev",
+  database: "library_development",
   stacktrace: true,
   show_sensitive_data_on_connection_error: true,
   pool_size: 10
