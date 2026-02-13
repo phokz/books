@@ -7,6 +7,19 @@
 # General application configuration
 import Config
 
+config :library_app, :scopes,
+  user: [
+    default: true,
+    module: LibraryApp.Accounts.Scope,
+    assign_key: :current_scope,
+    access_path: [:user, :id],
+    schema_key: :user_id,
+    schema_type: :id,
+    schema_table: :users,
+    test_data_fixture: LibraryApp.AccountsFixtures,
+    test_setup_helper: :register_and_log_in_user
+  ]
+
 config :library_app,
   ecto_repos: [LibraryApp.Repo],
   generators: [timestamp_type: :utc_datetime]

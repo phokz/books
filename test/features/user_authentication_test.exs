@@ -4,9 +4,9 @@ defmodule LibraryApp.Features.UserAuthenticationTest do
   alias LibraryApp.Support.Pages.{LoginPage, DashboardPage}
   alias LibraryApp.Support.Steps.AuthSteps
 
-  # Link to the feature file
+  # Link to the feature file (for documentation only)
+  # See: features/user_authentication.feature
   @moduletag :feature
-  feature_file "features/user_authentication.feature"
 
   # ====================
   # Scenario: User registration

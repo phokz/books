@@ -76,4 +76,56 @@ defmodule LibraryApp.Accounts.UserToken do
   def user_and_contexts_query(user, contexts) do
     from t in UserToken, where: t.user_id == ^user.id and t.context in ^contexts
   end
+
+  @doc """
+  Verifies a change email token and returns its underlying lookup query.
+  """
+  def verify_change_email_token_query(token, context) do
+    verify_email_token_query(token, context)
+  end
+
+  @doc """
+  Builds a session token for the user.
+  """
+  def build_session_token(user) do
+    token = :crypto.strong_rand_bytes(@rand_size)
+    {token, %UserToken{token: token, context: "session", user_id: user.id}}
+  end
+
+  @doc """
+  Verifies a session token and returns its underlying lookup query.
+  """
+  def verify_session_token_query(token) do
+    query =
+      from token in by_token_and_context_query(token, "session"),
+        join: user in assoc(token, :user),
+        select: {user, token.inserted_at}
+
+    {:ok, query}
+  end
+
+  @doc """
+  Verifies a magic link token and returns its underlying lookup query.
+  """
+  def verify_magic_link_token_query(token) do
+    case Base.url_decode64(token, padding: false) do
+      {:ok, decoded_token} ->
+        hashed_token = :crypto.hash(@hash_algorithm, decoded_token)
+
+        query =
+          from token in token_and_context_query(hashed_token, "magic_link"),
+            join: user in assoc(token, :user),
+            where: token.inserted_at > ago(@magic_link_validity_in_seconds, "second"),
+            select: {user, token}
+
+        {:ok, query}
+
+      :error ->
+        :error
+    end
+  end
+
+  defp by_token_and_context_query(token, context) do
+    from UserToken, where: [token: ^token, context: ^context]
+  end
 end
