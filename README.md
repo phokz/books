@@ -31,6 +31,20 @@ For real-time synchronization to work, PostgreSQL must be configured for logical
 
 For PostgreSQL 16 and earlier, the sysadmin should ensure `wal_level = logical` in `postgresql.conf` (requires restart).
 
+### Database User Permissions
+
+The database user also needs replication permissions. Grant these privileges:
+
+```sql
+ALTER USER library WITH REPLICATION;
+```
+
+Or when creating the user:
+
+```sql
+CREATE USER library WITH PASSWORD 'your_password' REPLICATION;
+```
+
 ## Documentation
 
 See [CLAUDE.md](CLAUDE.md) for detailed architecture and development guidelines.
